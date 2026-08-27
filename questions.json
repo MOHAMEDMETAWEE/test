@@ -1,0 +1,479 @@
+[
+  {
+    "question_id": "midterm_1_q1",
+    "base_topic": "Domain of Composite Functions",
+    "base_question_text": "What is the domain of $f(x) = \\sqrt{1 + \\frac{1}{\\ln x}}$?",
+    "gate_1_understanding": {
+      "prompt": "Which set of mathematical constraints captures every necessary boundary condition to determine the domain of this function?",
+      "options": [
+        "$x > 0$, $\\ln x \\neq 0$, and $1 + \\frac{1}{\\ln x} \\geq 0$",
+        "$x > 0$ and $1 + \\frac{1}{\\ln x} \\geq 0$",
+        "$x \\geq 0$, $\\ln x > 0$, and $1 + \\frac{1}{\\ln x} > 0$",
+        "$x \\neq 1$, $x > 0$, and $1 + \\frac{1}{\\ln x} = 0$"
+      ],
+      "correct": "$x > 0$, $\\ln x \\neq 0$, and $1 + \\frac{1}{\\ln x} \\geq 0$",
+      "diagnostic_mapping": {
+        "$x > 0$, $\\ln x \\neq 0$, and $1 + \\frac{1}{\\ln x} \\geq 0$": "Correct. Student identifies the logarithmic domain, rational denominator limit, and radical non-negativity constraint.",
+        "$x > 0$ and $1 + \\frac{1}{\\ln x} \\geq 0$": "Student misses the internal rational constraint, failing to state that the denominator $\\ln x$ cannot be zero.",
+        "$x \\geq 0$, $\\ln x > 0$, and $1 + \\frac{1}{\\ln x} > 0$": "Student confuses the boundaries, incorrectly assuming the radical must be strictly positive and missing the negative log possibilities.",
+        "$x \\neq 1$, $x > 0$, and $1 + \\frac{1}{\\ln x} = 0$": "Student incorrectly sets the radical constraint as an equality rather than an inequality."
+      }
+    },
+    "gate_2_concept": {
+      "prompt": "Given the constraint $1 + \\frac{1}{\\ln x} \\geq 0$, which formal setup correctly extracts the critical values without violating inequality properties?",
+      "options": [
+        "Consolidate into $\\frac{\\ln x + 1}{\\ln x} \\geq 0$ and find roots of the numerator and denominator.",
+        "Multiply both sides by $\\ln x$ to yield $\\ln x + 1 \\geq 0$.",
+        "Isolate the fraction to $\\frac{1}{\\ln x} \\geq -1$ and take the reciprocal of both sides.",
+        "Exponentiate both sides with base $e$ to cancel the natural logarithm."
+      ],
+      "correct": "Consolidate into $\\frac{\\ln x + 1}{\\ln x} \\geq 0$ and find roots of the numerator and denominator.",
+      "diagnostic_mapping": {
+        "Consolidate into $\\frac{\\ln x + 1}{\\ln x} \\geq 0$ and find roots of the numerator and denominator.": "Correct. Consolidating into a single rational function captures all critical sign-change boundaries safely.",
+        "Multiply both sides by $\\ln x$ to yield $\\ln x + 1 \\geq 0$.": "Student multiplies by a variable expression with an unknown or changing sign, destroying the inequality logic.",
+        "Isolate the fraction to $\\frac{1}{\\ln x} \\geq -1$ and take the reciprocal of both sides.": "Student assumes a static state for a dynamic variable; reciprocals flip inequalities unpredictably if signs vary.",
+        "Exponentiate both sides with base $e$ to cancel the natural logarithm.": "Student applies an invalid algebraic operation that does not distribute linearly across addition."
+      }
+    },
+    "gate_3_algebra": {
+      "prompt": "Evaluate the inequality $\\frac{\\ln x + 1}{\\ln x} \\geq 0$ over the critical boundaries $x = e^{-1}$ and $x = 1$, ensuring $x > 0$. What is the final interval notation for the domain?",
+      "options": [
+        "$(0, e^{-1}] \\cup (1, \\infty)$",
+        "$(0, e^{-1}) \\cup (1, \\infty)$",
+        "$[e^{-1}, 1)$",
+        "$(0, e^{-1}]$"
+      ],
+      "correct": "$(0, e^{-1}] \\cup (1, \\infty)$",
+      "diagnostic_mapping": {
+        "$(0, e^{-1}] \\cup (1, \\infty)$": "Correct. Student successfully maps the sign changes and applies appropriate closed and open brackets to the numerator and denominator roots.",
+        "$(0, e^{-1}) \\cup (1, \\infty)$": "Student fails to include the boundary $e^{-1}$ where the numerator equals zero, mistaking the inequality for strictly greater than.",
+        "$[e^{-1}, 1)$": "Student incorrectly selects the negative interval of the rational expression instead of the positive intervals.",
+        "$(0, e^{-1}]$": "Student forgets to evaluate the interval past $x=1$ where both numerator and denominator become positive."
+      }
+    }
+  },
+  {
+    "question_id": "midterm_1_q2",
+    "base_topic": "Evaluating Limits with Indeterminate Forms",
+    "base_question_text": "Evaluate the limit: $$\\lim_{x \\to 3^+} \\frac{\\sin(\\sqrt{x-3}) \\cdot \\sqrt{x^2+3x-18}}{x^2-9}$$",
+    "gate_1_understanding": {
+      "prompt": "Direct substitution yields the $\\frac{0}{0}$ indeterminate form. Which algebraic factorization is required to isolate the trigonometric limit identity?",
+      "options": [
+        "Factor the denominator into $(x-3)(x+3)$ and conceptually separate $(x-3)$ into $\\sqrt{x-3} \\cdot \\sqrt{x-3}$.",
+        "Factor the numerator radical to extract an $(x-3)$ term to cancel with the denominator directly.",
+        "Apply L'Hôpital's rule directly to the entire numerator and denominator.",
+        "Multiply the numerator and denominator by the conjugate of the radical."
+      ],
+      "correct": "Factor the denominator into $(x-3)(x+3)$ and conceptually separate $(x-3)$ into $\\sqrt{x-3} \\cdot \\sqrt{x-3}$.",
+      "diagnostic_mapping": {
+        "Factor the denominator into $(x-3)(x+3)$ and conceptually separate $(x-3)$ into $\\sqrt{x-3} \\cdot \\sqrt{x-3}$.": "Correct. The student recognizes that to use $\\frac{\\sin u}{u}$, they must construct a matching $\\sqrt{x-3}$ term in the denominator.",
+        "Factor the numerator radical to extract an $(x-3)$ term to cancel with the denominator directly.": "Student misinterprets the structure of radicals, assuming they can pull out a non-radical term to cancel.",
+        "Apply L'Hôpital's rule directly to the entire numerator and denominator.": "Student defaults to a brute-force method that creates an unmanageable derivative loop due to nested chain and product rules.",
+        "Multiply the numerator and denominator by the conjugate of the radical.": "Student applies a rote technique meant for limits with addition and subtraction of radicals, which is useless for a pure product."
+      }
+    },
+    "gate_2_concept": {
+      "prompt": "After factoring and splitting the denominator, the expression becomes $\\frac{\\sin(\\sqrt{x-3})}{\\sqrt{x-3}} \\cdot \\frac{\\sqrt{x+6}}{x+3}$. What is the correct conceptual execution to evaluate this limit?",
+      "options": [
+        "Evaluate both limit components separately, applying $\\lim_{u \\to 0} \\frac{\\sin u}{u} = 1$ to the first term.",
+        "Cancel the remaining $x$ terms across the numerator and denominator.",
+        "Substitute $x=3$ directly into the sine function, yielding $\\sin(0) = 0$, which zeroes out the whole limit.",
+        "Assume the limit does not exist because the first term's denominator approaches zero."
+      ],
+      "correct": "Evaluate both limit components separately, applying $\\lim_{u \\to 0} \\frac{\\sin u}{u} = 1$ to the first term.",
+      "diagnostic_mapping": {
+        "Evaluate both limit components separately, applying $\\lim_{u \\to 0} \\frac{\\sin u}{u} = 1$ to the first term.": "Correct. The student successfully identifies and isolates the fundamental trigonometric limit.",
+        "Cancel the remaining $x$ terms across the numerator and denominator.": "Student performs illegal algebraic cancellation across radicals and constants.",
+        "Substitute $x=3$ directly into the sine function, yielding $\\sin(0) = 0$, which zeroes out the whole limit.": "Student ignores the indeterminate $\\frac{0}{0}$ form of the first block and incorrectly evaluates only the numerator.",
+        "Assume the limit does not exist because the first term's denominator approaches zero.": "Student fails to recognize the standard limit identity definition for sine."
+      }
+    },
+    "gate_3_algebra": {
+      "prompt": "With the first limit term evaluating to $1$, substitute $x=3$ into the remaining expression: $\\frac{\\sqrt{x+6}}{x+3}$. What is the final computed limit?",
+      "options": [
+        "$\\frac{1}{2}$",
+        "$0$",
+        "$\\frac{1}{3}$",
+        "$\\frac{2}{3}$"
+      ],
+      "correct": "$\\frac{1}{2}$",
+      "diagnostic_mapping": {
+        "$\\frac{1}{2}$": "Correct. Student successfully computes $\\frac{\\sqrt{9}}{6} = \\frac{3}{6} = \\frac{1}{2}$.",
+        "$0$": "Student likely incorrectly evaluated the limit of the first trigonometric term as $0$ instead of $1$.",
+        "$\\frac{1}{3}$": "Student drops the radical in the numerator during calculation, treating it as $\\frac{3}{3+3} = \\frac{3}{9} = \\frac{1}{3}$ instead of $\\frac{\\sqrt{9}}{6}$.",
+        "$\\frac{2}{3}$": "Student incorrectly adds the constants or miscalculates the basic fraction reduction."
+      }
+    }
+  },
+  {
+    "question_id": "midterm_1_q4",
+    "base_topic": "Continuity of Piecewise Functions",
+    "base_question_text": "Let $$f(x) = \\begin{cases} \\frac{3x^2+2}{x^2-x+6}, & -1 \\leq x < 0 \\\\ 3, & x = 0 \\\\ -\\frac{12}{\\pi}\\arctan(x-1), & 0 < x \\leq 1 \\end{cases}$$. Which of the following is true regarding the continuity of $f$ on $[-1, 1]$?",
+    "gate_1_understanding": {
+      "prompt": "What is the necessary mathematical setup to rigorously classify the continuity of this piecewise function at the transition point $x=0$?",
+      "options": [
+        "Evaluate the left-sided limit as $x \\to 0^-$, the right-sided limit as $x \\to 0^+$, and compare both to the defined value $f(0)$.",
+        "Set the first piece equal to the third piece and solve for $x$ to check for intersection.",
+        "Take the derivative of the first and third pieces and evaluate them at $x=0$.",
+        "Substitute $x=0$ into all three equations directly to see if they yield the same output."
+      ],
+      "correct": "Evaluate the left-sided limit as $x \\to 0^-$, the right-sided limit as $x \\to 0^+$, and compare both to the defined value $f(0)$.",
+      "diagnostic_mapping": {
+        "Evaluate the left-sided limit as $x \\to 0^-$, the right-sided limit as $x \\to 0^+$, and compare both to the defined value $f(0)$.": "Correct. The student demonstrates understanding of the formal three-part definition of continuity at a point.",
+        "Set the first piece equal to the third piece and solve for $x$ to check for intersection.": "Student confuses finding global intersection points of functions with proving local continuity at a specific boundary.",
+        "Take the derivative of the first and third pieces and evaluate them at $x=0$.": "Student incorrectly conflates differentiability with continuity.",
+        "Substitute $x=0$ into all three equations directly to see if they yield the same output.": "Student violates the domain constraints of the piecewise function, ignoring the strict inequalities on the first and third pieces."
+      }
+    },
+    "gate_2_concept": {
+      "prompt": "Executing the limit definitions, what are the exact values of the left and right limits at $x=0$?",
+      "options": [
+        "Left limit = $\\frac{1}{3}$, Right limit = $3$",
+        "Left limit = $3$, Right limit = $3$",
+        "Left limit = $\\frac{1}{3}$, Right limit = $\\frac{1}{3}$",
+        "Left limit = $0$, Right limit = $-12$"
+      ],
+      "correct": "Left limit = $\\frac{1}{3}$, Right limit = $3$",
+      "diagnostic_mapping": {
+        "Left limit = $\\frac{1}{3}$, Right limit = $3$": "Correct. Left: $\\frac{2}{6} = \\frac{1}{3}$. Right: $-\\frac{12}{\\pi} \\cdot \\arctan(-1) = -\\frac{12}{\\pi} \\cdot (-\\frac{\\pi}{4}) = 3$.",
+        "Left limit = $3$, Right limit = $3$": "Student erroneously forces the left limit to match the defined value $f(0)=3$, assuming continuity in advance.",
+        "Left limit = $\\frac{1}{3}$, Right limit = $\\frac{1}{3}$": "Student miscalculates $\\arctan(-1)$ or drops constants to force the right limit to match the left.",
+        "Left limit = $0$, Right limit = $-12$": "Student evaluates $\\arctan(0)$ instead of $\\arctan(-1)$ for the right limit substitution."
+      }
+    },
+    "gate_3_algebra": {
+      "prompt": "Given $f(0)=3$, left limit = $\\frac{1}{3}$, and right limit = $3$, what is the correct classification of the continuity of $f(x)$ at $x=0$ and at the right endpoint $x=1$?",
+      "options": [
+        "Jump discontinuity at $x=0$, continuous at $x=1$",
+        "Removable discontinuity at $x=0$, continuous at $x=1$",
+        "Continuous at $x=0$, removable discontinuity at $x=1$",
+        "Infinite discontinuity at $x=0$, jump discontinuity at $x=1$"
+      ],
+      "correct": "Jump discontinuity at $x=0$, continuous at $x=1$",
+      "diagnostic_mapping": {
+        "Jump discontinuity at $x=0$, continuous at $x=1$": "Correct. The overall limit at $x=0$ does not exist because left != right. The function is standard and continuous at the endpoint $x=1$.",
+        "Removable discontinuity at $x=0$, continuous at $x=1$": "Student misidentifies a jump discontinuity as a removable one.",
+        "Continuous at $x=0$, removable discontinuity at $x=1$": "Student incorrectly concludes the function is continuous at $x=0$ based on flawed limit logic.",
+        "Infinite discontinuity at $x=0$, jump discontinuity at $x=1$": "Student completely mischaracterizes the finite limits as asymptotes."
+      }
+    }
+  },
+  {
+    "question_id": "midterm_1_q5",
+    "base_topic": "Formal Definition of the Derivative",
+    "base_question_text": "If $f'(x) = x + \\sin(x-2)$ and $$\\lim_{x \\to 0} \\frac{f(2+x) - f(2)}{x} = \\frac{b}{2}$$, then $b=?$",
+    "gate_1_understanding": {
+      "prompt": "What fundamental calculus concept does the limit expression $\\lim_{x \\to 0} \\frac{f(2+x) - f(2)}{x}$ mathematically represent?",
+      "options": [
+        "The derivative of $f(x)$ evaluated at $x = 2$.",
+        "The derivative of $f(x)$ evaluated at $x = 0$.",
+        "The second derivative of $f(x)$ evaluated at $x = 2$.",
+        "The integral of $f(x)$ from $0$ to $2$."
+      ],
+      "correct": "The derivative of $f(x)$ evaluated at $x = 2$.",
+      "diagnostic_mapping": {
+        "The derivative of $f(x)$ evaluated at $x = 2.$": "Correct. The student recognizes the formal difference quotient definition of the derivative at a specific point, $f'(a)$.",
+        "The derivative of $f(x)$ evaluated at $x = 0.$": "Student sees $x \\to 0$ and incorrectly assumes the derivative is being evaluated at the origin.",
+        "The second derivative of $f(x)$ evaluated at $x = 2.$": "Student misinterprets the limit as a second-order operation because $f'(x)$ is already provided.",
+        "The integral of $f(x)$ from $0$ to $2.$": "Student completely confuses the difference quotient with the Fundamental Theorem of Calculus."
+      }
+    },
+    "gate_2_concept": {
+      "prompt": "Knowing the limit represents $f'(2)$, what is the correct conceptual execution required to construct an equation for $b$?",
+      "options": [
+        "Substitute $x=2$ into the given $f'(x)$ equation and set the result equal to $\\frac{b}{2}$.",
+        "Take the derivative of $f'(x)$ to find $f''(x)$, substitute $x=2$, and set it equal to $\\frac{b}{2}$.",
+        "Substitute $x=0$ into $f'(x)$ and set the result equal to $\\frac{b}{2}$.",
+        "Integrate $f'(x)$ to find $f(x)$, substitute $x=2$, and set it equal to $\\frac{b}{2}$."
+      ],
+      "correct": "Substitute $x=2$ into the given $f'(x)$ equation and set the result equal to $\\frac{b}{2}$.",
+      "diagnostic_mapping": {
+        "Substitute $x=2$ into the given $f'(x)$ equation and set the result equal to $\\frac{b}{2}$.": "Correct. The student smoothly links the limit definition directly to the provided derivative function.",
+        "Take the derivative of $f'(x)$ to find $f''(x)$, substitute $x=2$, and set it equal to $\\frac{b}{2}$.": "Student unnecessarily differentiates the given function, effectively calculating $f''(2)$ instead of evaluating $f'(2)$.",
+        "Substitute $x=0$ into $f'(x)$ and set the result equal to $\\frac{b}{2}$.": "Student carries over a Category 1 error, evaluating the derivative at the wrong coordinate.",
+        "Integrate $f'(x)$ to find $f(x)$, substitute $x=2$, and set it equal to $\\frac{b}{2}$.": "Student mistakenly believes they must reconstruct the original parent function $f(x)$ to utilize the limit definition."
+      }
+    },
+    "gate_3_algebra": {
+      "prompt": "Evaluating $f'(2)$ yields $2 + \\sin(0) = 2$. Setting this equal to $\\frac{b}{2}$, what is the final numerical value of $b$?",
+      "options": [
+        "$4$",
+        "$1$",
+        "$\\frac{1}{4}$",
+        "$-4$"
+      ],
+      "correct": "$4$",
+      "diagnostic_mapping": {
+        "$4$": "Correct. $2 = \\frac{b}{2}$, thus $b = 4$.",
+        "$1$": "Student incorrectly isolates $b$ by dividing by $2$ instead of multiplying.",
+        "$\\frac{1}{4}$": "Student inverts the relationship, accidentally solving for $\\frac{1}{b}$.",
+        "$-4$": "Student introduces an erroneous negative sign during basic arithmetic isolation."
+      }
+    }
+  },
+  {
+    "question_id": "midterm_1_q6",
+    "base_topic": "Parametric Tangent Lines",
+    "base_question_text": "If the curve given by the parametric equations $x = \\tan t$, $y = \\sqrt{t+4}$ has a tangent line $-x + by = c$ at $t=0$, then $\\frac{b}{c} = ?$",
+    "gate_1_understanding": {
+      "prompt": "To determine the coefficients $b$ and $c$, you must first find the slope of the tangent line. What is the correct setup to find this slope ($m$) for a parametric curve?",
+      "options": [
+        "$m = \\frac{dy/dt}{dx/dt}$ evaluated at $t = 0$.",
+        "$m = \\frac{dx/dt}{dy/dt}$ evaluated at $t = 0$.",
+        "$m =$ derivative of $y$ with respect to $x$ by substituting $t = \\arctan(x)$ into $y$ and differentiating.",
+        "$m$ is directly equivalent to the ratio $\\frac{c}{b}$ from the tangent line equation."
+      ],
+      "correct": "$m = \\frac{dy/dt}{dx/dt}$ evaluated at $t = 0$.",
+      "diagnostic_mapping": {
+        "$m = \\frac{dy/dt}{dx/dt}$ evaluated at $t = 0.$": "Correct. Student correctly identifies the standard parametric derivative formula.",
+        "$m = \\frac{dx/dt}{dy/dt}$ evaluated at $t = 0.$": "Student inverts the parametric derivative formula, finding $\\frac{dx}{dy}$.",
+        "$m =$ derivative of $y$ with respect to $x$ by substituting $t = \\arctan(x)$ into $y$ and differentiating.": "Student attempts a Cartesian conversion which is highly inefficient and breaks the intended parametric methodology.",
+        "$m$ is directly equivalent to the ratio $\\frac{c}{b}$ from the tangent line equation.": "Student confuses the final static linear form coefficients with the calculus process required to find the slope."
+      }
+    },
+    "gate_2_concept": {
+      "prompt": "Calculate $\\frac{dx}{dt}$ and $\\frac{dy}{dt}$ at $t=0$. What are their respective values, and what is the resulting slope $m$?",
+      "options": [
+        "$\\frac{dx}{dt} = 1$, $\\frac{dy}{dt} = \\frac{1}{4}$. Therefore, $m = \\frac{1}{4}$.",
+        "$\\frac{dx}{dt} = 0$, $\\frac{dy}{dt} = \\frac{1}{4}$. Therefore, $m$ is undefined.",
+        "$\\frac{dx}{dt} = 1$, $\\frac{dy}{dt} = \\frac{1}{2}$. Therefore, $m = \\frac{1}{2}$.",
+        "$\\frac{dx}{dt} = 1$, $\\frac{dy}{dt} = 2$. Therefore, $m = 2$."
+      ],
+      "correct": "$\\frac{dx}{dt} = 1$, $\\frac{dy}{dt} = \\frac{1}{4}$. Therefore, $m = \\frac{1}{4}$.",
+      "diagnostic_mapping": {
+        "$\\frac{dx}{dt} = 1$, $\\frac{dy}{dt} = \\frac{1}{4}$. Therefore, $m = \\frac{1}{4}.$": "Correct. $\\frac{dx}{dt} = \\sec^2(t)$, at $t=0$ is $1$. $\\frac{dy}{dt} = \\frac{1}{2\\sqrt{t+4}}$, at $t=0$ is $\\frac{1}{4}$.",
+        "$\\frac{dx}{dt} = 0$, $\\frac{dy}{dt} = \\frac{1}{4}$. Therefore, $m$ is undefined.": "Student incorrectly calculates the derivative of $\\tan(t)$ at $0$ as $0$ instead of $\\sec^2(0) = 1$.",
+        "$\\frac{dx}{dt} = 1$, $\\frac{dy}{dt} = \\frac{1}{2}$. Therefore, $m = \\frac{1}{2}.$": "Student drops the chain rule constant multiplier when differentiating the radical.",
+        "$\\frac{dx}{dt} = 1$, $\\frac{dy}{dt} = 2$. Therefore, $m = 2.$": "Student evaluates the function $y(0) = 2$ instead of the derivative $\\frac{dy}{dt}$."
+      }
+    },
+    "gate_3_algebra": {
+      "prompt": "The point of tangency is $(0, 2)$ and the slope is $m=\\frac{1}{4}$. The tangent line is $y - 2 = \\frac{1}{4}(x - 0)$. Rearrange this into the mandated form $-x + by = c$ to find the ratio $\\frac{b}{c}$.",
+      "options": [
+        "$\\frac{1}{2}$",
+        "$\\frac{1}{4}$",
+        "$-\\frac{1}{2}$",
+        "$2$"
+      ],
+      "correct": "$\\frac{1}{2}$",
+      "diagnostic_mapping": {
+        "$\\frac{1}{2}$": "Correct. $y = \\frac{1}{4}x + 2 \\implies 4y = x + 8 \\implies -x + 4y = 8$. Thus $b=4$, $c=8$, and $\\frac{b}{c} = \\frac{1}{2}$.",
+        "$\\frac{1}{4}$": "Student forgets to multiply the constant $2$ by $4$ when clearing the fraction.",
+        "$-\\frac{1}{2}$": "Student makes a sign error when moving the $x$ term to the left side of the equation.",
+        "$2$": "Student calculates the inverted ratio $\\frac{c}{b}$ instead of $\\frac{b}{c}$."
+      }
+    }
+  },
+  {
+    "question_id": "midterm_1_q7",
+    "base_topic": "Implicit Differentiation and Normal Lines",
+    "base_question_text": "If the equation of the normal line to the curve $ky = 2\\cos(\\frac{\\pi}{2}x - y)$ at the point $(1,0)$ is $\\frac{2}{\\pi}x - 2y - \\frac{2}{\\pi} = 0$, then $k = ?$",
+    "gate_1_understanding": {
+      "prompt": "Extract the geometric constraint from the provided normal line equation. What must the derivative of the curve ($\\frac{dy}{dx}$) equal at the point $(1,0)$?",
+      "options": [
+        "$\\frac{dy}{dx} = -\\pi$",
+        "$\\frac{dy}{dx} = \\frac{1}{\\pi}$",
+        "$\\frac{dy}{dx} = \\frac{2}{\\pi}$",
+        "$\\frac{dy}{dx} = -\\frac{\\pi}{2}$"
+      ],
+      "correct": "$\\frac{dy}{dx} = -\\pi$",
+      "diagnostic_mapping": {
+        "$\\frac{dy}{dx} = -\\pi$": "Correct. Student isolates $y$ to find the normal slope is $\\frac{1}{\\pi}$, then applies the negative reciprocal relationship for the tangent slope.",
+        "$\\frac{dy}{dx} = \\frac{1}{\\pi}$": "Student finds the normal line slope but mistakenly assumes it is identical to the tangent line slope.",
+        "$\\frac{dy}{dx} = \\frac{2}{\\pi}$": "Student misidentifies the slope directly from the $x$-coefficient without isolating $y$ into slope-intercept form.",
+        "$\\frac{dy}{dx} = -\\frac{\\pi}{2}$": "Student takes the negative reciprocal of the raw $x$-coefficient ($\\frac{2}{\\pi}$) without isolating $y$ first."
+      }
+    },
+    "gate_2_concept": {
+      "prompt": "To determine the constant $k$, what mathematical procedure must you execute on the equation $ky = 2\\cos(\\frac{\\pi}{2}x - y)$?",
+      "options": [
+        "Apply implicit differentiation with respect to $x$ on both sides of the equation.",
+        "Substitute $x=1$ and $y=0$ directly into the base equation to solve for $k$.",
+        "Integrate both sides of the equation with respect to $x$.",
+        "Take the arccosine of both sides to isolate the variables algebraically."
+      ],
+      "correct": "Apply implicit differentiation with respect to $x$ on both sides of the equation.",
+      "diagnostic_mapping": {
+        "Apply implicit differentiation with respect to $x$ on both sides of the equation.": "Correct. The student recognizes that finding $k$ requires using the tangent slope, necessitating the implicit derivative due to the entangled $y$ variable.",
+        "Substitute $x=1$ and $y=0$ directly into the base equation to solve for $k$.": "Student attempts to bypass calculus, which results in $k(0) = 2(0)$, eliminating the variable and failing to use the tangent constraint.",
+        "Integrate both sides of the equation with respect to $x$.": "Student fundamentally confuses the relationship between equations and tangent lines.",
+        "Take the arccosine of both sides to isolate the variables algebraically.": "Student attempts an invalid algebraic manipulation that obscures the derivative entirely."
+      }
+    },
+    "gate_3_algebra": {
+      "prompt": "Implicit differentiation yields $k\\frac{dy}{dx} = -2\\sin(\\frac{\\pi}{2}x - y) \\cdot (\\frac{\\pi}{2} - \\frac{dy}{dx})$. Substituting the point $(1,0)$ and $\\frac{dy}{dx} = -\\pi$, solve for $k$.",
+      "options": [
+        "$3$",
+        "$-3$",
+        "$\\frac{1}{3}$",
+        "$1$"
+      ],
+      "correct": "$3$",
+      "diagnostic_mapping": {
+        "$3$": "Correct. $k(-\\pi) = -2\\sin(\\frac{\\pi}{2}) \\cdot (\\frac{\\pi}{2} - (-\\pi)) \\implies -k\\pi = -2(1)(\\frac{3\\pi}{2}) \\implies -k\\pi = -3\\pi \\implies k = 3$.",
+        "$-3$": "Student drops a negative sign during the chain rule substitution, calculating $\\frac{\\pi}{2} - \\pi$ instead of $\\frac{\\pi}{2} - (-\\pi)$.",
+        "$\\frac{1}{3}$": "Student improperly divides the constants across the equation, solving for $\\frac{1}{k}$.",
+        "$1$": "Student miscalculates the sum inside the parenthesis, ignoring the addition of $\\pi$."
+      }
+    }
+  },
+  {
+    "question_id": "midterm_1_q8",
+    "base_topic": "Parametric Second Derivatives",
+    "base_question_text": "Suppose that a curve is given by $x=x(t)$ and $y=y(t)$. If $\\frac{dy}{dx} = \\frac{1}{(t+1)^2}$, $\\frac{d^2y}{dx^2}$ evaluated at $t=1$ is $\\frac{1}{2}$, and $\\frac{dx}{dt}$ evaluated at $t=1$ is $\\frac{k}{2}$, then $k = ?$",
+    "gate_1_understanding": {
+      "prompt": "To utilize the given values, what is the correct formula setup for the second parametric derivative $\\frac{d^2y}{dx^2}$?",
+      "options": [
+        "$\\frac{d^2y}{dx^2} = \\frac{\\frac{d}{dt} (\\frac{dy}{dx})}{\\frac{dx}{dt}}$",
+        "$\\frac{d^2y}{dx^2} = \\frac{d}{dt} (\\frac{dy}{dx})$",
+        "$\\frac{d^2y}{dx^2} = \\frac{\\frac{d^2y}{dt^2}}{\\frac{d^2x}{dt^2}}$",
+        "$\\frac{d^2y}{dx^2} = \\frac{d}{dt} (\\frac{dy}{dx}) \\cdot \\frac{dx}{dt}$"
+      ],
+      "correct": "$\\frac{d^2y}{dx^2} = \\frac{\\frac{d}{dt} (\\frac{dy}{dx})}{\\frac{dx}{dt}}$",
+      "diagnostic_mapping": {
+        "$\\frac{d^2y}{dx^2} = \\frac{\\frac{d}{dt} (\\frac{dy}{dx})}{\\frac{dx}{dt}}$": "Correct. Student knows the required chain rule modification for second-order parametric derivatives.",
+        "$\\frac{d^2y}{dx^2} = \\frac{d}{dt} (\\frac{dy}{dx})$": "Student treats the parameter $t$ as if it were the independent variable $x$, omitting the required division.",
+        "$\\frac{d^2y}{dx^2} = \\frac{\\frac{d^2y}{dt^2}}{\\frac{d^2x}{dt^2}}$": "Student applies a false analog to the first derivative quotient formula.",
+        "$\\frac{d^2y}{dx^2} = \\frac{d}{dt} (\\frac{dy}{dx}) \\cdot \\frac{dx}{dt}$": "Student multiplies by the chain rule factor instead of dividing by it."
+      }
+    },
+    "gate_2_concept": {
+      "prompt": "Calculate the numerator of the formula: $\\frac{d}{dt} (\\frac{dy}{dx})$ for the expression $\\frac{1}{(t+1)^2}$, and evaluate it at $t=1$.",
+      "options": [
+        "$-\\frac{1}{4}$",
+        "$-\\frac{1}{2}$",
+        "$\\frac{1}{4}$",
+        "$-2$"
+      ],
+      "correct": "$-\\frac{1}{4}$",
+      "diagnostic_mapping": {
+        "$-\\frac{1}{4}$": "Correct. The derivative is $-2(t+1)^{-3}$. At $t=1$, $-2(2)^{-3} = -\\frac{2}{8} = -\\frac{1}{4}$.",
+        "$-\\frac{1}{2}$": "Student correctly applies the power rule but fails to cube the denominator upon substitution, leaving it squared.",
+        "$\\frac{1}{4}$": "Student misses the negative sign generated by applying the power rule to negative exponents.",
+        "$-2$": "Student applies the power rule correctly but forgets to substitute $t=1$ into the denominator."
+      }
+    },
+    "gate_3_algebra": {
+      "prompt": "Substitute the evaluated numerator ($-\\frac{1}{4}$), the given second derivative ($\\frac{1}{2}$), and the denominator $\\frac{dx}{dt}$ ($\\frac{k}{2}$) into your formula. Solve for $k$.",
+      "options": [
+        "$-1$",
+        "$-2$",
+        "$-\\frac{1}{4}$",
+        "$1$"
+      ],
+      "correct": "$-1$",
+      "diagnostic_mapping": {
+        "$-1$": "Correct. $\\frac{-\\frac{1}{4}}{\\frac{k}{2}} = \\frac{1}{2} \\implies -\\frac{1}{2k} = \\frac{1}{2} \\implies 2k = -2 \\implies k = -1$.",
+        "$-2$": "Student incorrectly clears the compound fraction, yielding $\\frac{k}{4}$ instead of $\\frac{1}{2k}$.",
+        "$-\\frac{1}{4}$": "Student makes an algebra error that results in solving for $\\frac{1}{k}$ rather than isolating $k$.",
+        "$1$": "Student drops the negative sign during the cross-multiplication step."
+      }
+    }
+  },
+  {
+    "question_id": "midterm_1_q9",
+    "base_topic": "Mean Value Theorem Hypotheses",
+    "base_question_text": "For which values of $m$ and $n$ does $$f(x) = \\begin{cases} \\frac{1-\\cos x}{x}, & -\\frac{\\pi}{2} \\leq x < 0 \\\\ 0, & x=0 \\\\ mx+n, & 0 < x \\leq \\frac{\\pi}{2} \\end{cases}$$ satisfy the hypotheses of the Mean Value Theorem on $[-\\frac{\\pi}{2}, \\frac{\\pi}{2}]$?",
+    "gate_1_understanding": {
+      "prompt": "What specific mathematical conditions must the function $f(x)$ satisfy to fulfill the hypotheses of the Mean Value Theorem on $[-\\frac{\\pi}{2}, \\frac{\\pi}{2}]$?",
+      "options": [
+        "$f(x)$ must be continuous on $[-\\frac{\\pi}{2}, \\frac{\\pi}{2}]$ and differentiable on $(-\\frac{\\pi}{2}, \\frac{\\pi}{2})$.",
+        "$f(x)$ must be continuous on $[-\\frac{\\pi}{2}, \\frac{\\pi}{2}]$, differentiable on $(-\\frac{\\pi}{2}, \\frac{\\pi}{2})$, and $f(-\\frac{\\pi}{2})$ must equal $f(\\frac{\\pi}{2})$.",
+        "$f(x)$ must have a defined derivative equal to zero somewhere on the interval.",
+        "$f(x)$ must be strictly increasing or strictly decreasing across the entire interval."
+      ],
+      "correct": "$f(x)$ must be continuous on $[-\\frac{\\pi}{2}, \\frac{\\pi}{2}]$ and differentiable on $(-\\frac{\\pi}{2}, \\frac{\\pi}{2})$.",
+      "diagnostic_mapping": {
+        "$f(x)$ must be continuous on $[-\\frac{\\pi}{2}, \\frac{\\pi}{2}]$ and differentiable on $(-\\frac{\\pi}{2}, \\frac{\\pi}{2})$.": "Correct. The student identifies the core preconditions for the MVT.",
+        "$f(x)$ must be continuous on $[-\\frac{\\pi}{2}, \\frac{\\pi}{2}]$, differentiable on $(-\\frac{\\pi}{2}, \\frac{\\pi}{2})$, and $f(-\\frac{\\pi}{2})$ must equal $f(\\frac{\\pi}{2})$.": "Student incorrectly lists the hypotheses for Rolle's Theorem, confusing it with the general MVT.",
+        "$f(x)$ must have a defined derivative equal to zero somewhere on the interval.": "Student confuses the hypothesis of the theorem with a specific conclusion.",
+        "$f(x)$ must be strictly increasing or strictly decreasing across the entire interval.": "Student invents a false condition regarding monotonicity."
+      }
+    },
+    "gate_2_concept": {
+      "prompt": "To ensure continuity at the transition point $x=0$, you must equate the limits. Evaluating $\\lim_{x \\to 0^-} \\frac{1-\\cos x}{x}$ yields $0$. Setting the right-sided limit equal to this determines $n$. What is the value of $n$?",
+      "options": [
+        "$0$",
+        "$1$",
+        "$\\frac{1}{2}$",
+        "Undefined"
+      ],
+      "correct": "$0$",
+      "diagnostic_mapping": {
+        "$0$": "Correct. $\\lim_{x \\to 0^+} (mx+n) = n$. Since the left limit is $0$, $n$ must equal $0$ to maintain continuity.",
+        "$1$": "Student incorrectly evaluates the left limit as $1$, confusing it with $\\lim_{x \\to 0} \\frac{\\sin x}{x}$.",
+        "$\\frac{1}{2}$": "Student confuses the limit of the function with the limit of its difference quotient.",
+        "Undefined": "Student believes the left limit evaluates to $\\frac{0}{0}$ and stops, failing to apply standard identities."
+      }
+    },
+    "gate_3_algebra": {
+      "prompt": "To ensure differentiability at $x=0$, the left and right derivatives must match. The right derivative is $m$. Evaluate the left derivative using $\\lim_{x \\to 0^-} \\frac{\\frac{1-\\cos x}{x} - 0}{x}$ to solve for $m$.",
+      "options": [
+        "$\\frac{1}{2}$",
+        "$0$",
+        "$1$",
+        "$2$"
+      ],
+      "correct": "$\\frac{1}{2}$",
+      "diagnostic_mapping": {
+        "$\\frac{1}{2}$": "Correct. $\\lim_{x \\to 0^-} \\frac{1-\\cos x}{x^2} = \\lim_{x \\to 0^-} \\frac{\\sin x}{2x} = \\frac{1}{2}$. Thus, $m = \\frac{1}{2}$.",
+        "$0$": "Student incorrectly applies L'Hôpital's rule or assumes the derivative limit is identical to the function limit.",
+        "$1$": "Student incorrectly evaluates the limit as $1$ by dropping the $2$ from the derivative of the denominator.",
+        "$2$": "Student inverts the fraction during L'Hôpital's rule application."
+      }
+    }
+  },
+  {
+    "question_id": "midterm_1_q10",
+    "base_topic": "Rolle's Theorem Conclusion",
+    "base_question_text": "If $f(x) = \\cos(kx) + 2x$ satisfies the hypotheses of Rolle's Theorem on $[0, 1]$, what is the value satisfying the conclusion of the theorem on $(0, 1)$?",
+    "gate_1_understanding": {
+      "prompt": "What does the conclusion of Rolle's Theorem mathematically guarantee for this function on the interval $(0, 1)$?",
+      "options": [
+        "There exists a value $c$ in $(0, 1)$ such that $f'(c) = 0$.",
+        "There exists a value $c$ in $(0, 1)$ such that $f(c) = 0$.",
+        "The function $f(x)$ must equal zero at the boundaries $f(0)$ and $f(1)$.",
+        "There exists a value $c$ in $(0, 1)$ such that $f'(c) = \\frac{f(1) - f(0)}{1 - 0}$."
+      ],
+      "correct": "There exists a value $c$ in $(0, 1)$ such that $f'(c) = 0$.",
+      "diagnostic_mapping": {
+        "There exists a value $c$ in $(0, 1)$ such that $f'(c) = 0.$": "Correct. The student accurately defines the conclusion of Rolle's Theorem.",
+        "There exists a value $c$ in $(0, 1)$ such that $f(c) = 0.$": "Student confuses the derivative crossing zero with the parent function crossing the $x$-axis.",
+        "The function $f(x)$ must equal zero at the boundaries $f(0)$ and $f(1).$": "Student misinterprets the hypothesis ($f(a)=f(b)$) as requiring them to specifically equal zero.",
+        "There exists a value $c$ in $(0, 1)$ such that $f'(c) = \\frac{f(1) - f(0)}{1 - 0}.$": "Student states the conclusion of the Mean Value Theorem, missing the specific zero-slope condition of Rolle's."
+      }
+    },
+    "gate_2_concept": {
+      "prompt": "Before finding $c$, you must determine $k$ using the hypothesis of Rolle's Theorem: $f(0) = f(1)$. Evaluating this yields $1 = \\cos(k) + 2$. What is the value of $k$?",
+      "options": [
+        "$\\pi$",
+        "$0$",
+        "$\\frac{\\pi}{2}$",
+        "$2\\pi$"
+      ],
+      "correct": "$\\pi$",
+      "diagnostic_mapping": {
+        "$\\pi$": "Correct. $\\cos(k) = -1$, meaning $k$ must be $\\pi$ within a primary standard interval.",
+        "$0$": "Student incorrectly solves $\\cos(k) = 1$ instead of $-1$.",
+        "$\\frac{\\pi}{2}$": "Student assumes $\\cos(k) = 0$.",
+        "$2\\pi$": "Student chooses a full period out of phase, missing the primary root for $\\cos(x) = -1$."
+      }
+    },
+    "gate_3_algebra": {
+      "prompt": "With $k = \\pi$, the function is $f(x) = \\cos(\\pi x) + 2x$. Take the derivative, set it equal to $0$, and solve for the critical value $c$ in the interval $(0, 1)$.",
+      "options": [
+        "$\\frac{1}{\\pi} \\arcsin(\\frac{2}{\\pi})$",
+        "$\\frac{1}{2\\pi} \\arcsin(\\frac{1}{2\\pi})$",
+        "$\\frac{1}{\\pi} \\arcsin(-\\frac{1}{2\\pi})$",
+        "$\\frac{2}{\\pi} \\arcsin(\\frac{2}{\\pi})$"
+      ],
+      "correct": "$\\frac{1}{\\pi} \\arcsin(\\frac{2}{\\pi})$",
+      "diagnostic_mapping": {
+        "$\\frac{1}{\\pi} \\arcsin(\\frac{2}{\\pi})$": "Correct. $f'(x) = -\\pi\\sin(\\pi x) + 2 = 0 \\implies \\sin(\\pi x) = \\frac{2}{\\pi} \\implies x = \\frac{1}{\\pi}\\arcsin(\\frac{2}{\\pi})$.",
+        "$\\frac{1}{2\\pi} \\arcsin(\\frac{1}{2\\pi})$": "Student incorrectly differentiates $\\cos(\\pi x)$ as $-\\sin(\\pi x)$ without the $\\pi$ chain rule multiplier.",
+        "$\\frac{1}{\\pi} \\arcsin(-\\frac{1}{2\\pi})$": "Student makes a sign error when moving the constant $2$ across the equals sign.",
+        "$\\frac{2}{\\pi} \\arcsin(\\frac{2}{\\pi})$": "Student incorrectly divides by the $\\pi$ factor, multiplying by $\\frac{2}{\\pi}$ on the outside instead of $\\frac{1}{\\pi}$."
+      }
+    }
+  }
+]
